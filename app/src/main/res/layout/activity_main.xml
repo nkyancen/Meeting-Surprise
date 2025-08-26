@@ -2,6 +2,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
     android:padding="32dp"
     android:gravity="center_horizontal"
@@ -15,29 +16,29 @@
         android:textStyle="bold"
         android:layout_marginTop="130dp"
         android:layout_marginBottom="32dp"
-        android:textColor="#FFFFFF" />
+        android:textColor="?attr/colorPrimary" />
 
     <Button
         android:id="@+id/buttonKsenia"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Ксения Мишукова"
+        tools:text="Ксения Мишукова"
         android:textSize="18sp"
         android:padding="16dp"
         android:layout_marginTop="30dp"
         android:layout_marginBottom="16dp"
-        app:backgroundTint="#000000"
-        android:textColor="#FFFFFF" />
+        android:backgroundTint="?attr/colorPrimary"
+        android:textColor="?attr/colorOnPrimary" />
 
     <Button
         android:id="@+id/buttonNikita"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Никита Янцен"
+        tools:text="Никита Янцен"
         android:textSize="18sp"
         android:padding="16dp"
-        app:backgroundTint="#000000"
-        android:textColor="#FFFFFF" />
+        android:backgroundTint="?attr/colorPrimary"
+        android:textColor="?attr/colorOnPrimary" />
 
     <Button
         android:id="@+id/buttonRandom"
@@ -45,8 +46,8 @@
         android:layout_height="wrap_content"
         android:text="С кем познакомиться?"
         android:textSize="18sp"
-        android:padding="3dp"
-        android:layout_marginTop="360dp"
-        app:backgroundTint="#000000"
-        android:textColor="#FFFFFF" />
+        android:padding="16dp"
+        android:layout_marginTop="36dp"
+        android:backgroundTint="?attr/colorPrimary"
+        android:textColor="?attr/colorOnPrimary" />
 </LinearLayout>

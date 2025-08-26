@@ -10,6 +10,22 @@ import kotlin.random.Random
 
 class MainActivity : AppCompatActivity() {
 
+    val profilers = listOf<UserProfile>(
+        UserProfile(
+            "Ксения",
+            "Мишукова",
+            R.drawable.avatar_image_ksenia,
+            "Люблю Android и кофе"
+        ),
+
+        UserProfile(
+            "Никита",
+            "Янцен",
+            R.drawable.avatar_image_nik,
+            "Science it`s like magic but real"
+        )
+    )
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -18,27 +34,26 @@ class MainActivity : AppCompatActivity() {
         val nikitaButton = findViewById<Button>(R.id.buttonNikita)
         val randomButton = findViewById<Button>(R.id.buttonRandom)
 
+        kseniaButton.text = profilers[0].getFullName()
+        nikitaButton.text = profilers[1].getFullName()
+
         kseniaButton.setOnClickListener {
-            Toast.makeText(this, "Привет, Ксения!", Toast.LENGTH_SHORT).show()
-            startProfile("Ксения Мишукова")
+            startProfile(0)
         }
 
         nikitaButton.setOnClickListener {
-            Toast.makeText(this, "Привет, Никита!", Toast.LENGTH_SHORT).show()
-            startProfile("Никита Янцен")
+            startProfile(1)
         }
 
         randomButton.setOnClickListener {
-            val candidates = listOf("Ксения Мишукова", "Никита Янцен")
-            val randomName = candidates[Random.nextInt(candidates.size)]
-            startProfile(randomName)
+            startProfile(Random.nextInt(profilers.size))
         }
     }
 
-    private fun startProfile(name: String) {
+    private fun startProfile(index: Int) {
+        Toast.makeText(this, "Привет, ${profilers[index].name}", Toast.LENGTH_SHORT).show()
         val intent = Intent(this, ProfileActivity::class.java)
-        intent.putExtra(ProfileActivity.EXTRA_NAME, name)
-
+        intent.putExtra(PROFILE_TAG, profilers[index])
         startActivity(intent)
     }
 }
