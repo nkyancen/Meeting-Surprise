@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorPrimary"
+    tools:context=".ProfileActivity">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/startBaseLine"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="@dimen/profile_main_margin" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/endBaseLine"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_end="@dimen/profile_main_margin" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/topBaseLine"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_begin="@dimen/profile_main_margin" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/bottomBaseLine"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_end="@dimen/profile_main_margin" />
+
+    <TextView
+        android:id="@+id/profileTitleText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textAlignment="center"
+        android:textColor="?attr/colorOnPrimary"
+        android:textSize="32sp"
+        app:layout_constraintEnd_toStartOf="@id/endBaseLine"
+        app:layout_constraintStart_toEndOf="@id/startBaseLine"
+        app:layout_constraintTop_toBottomOf="@id/topBaseLine"
+        tools:text="Пользователь" />
+
+    <ImageView
+        android:id="@+id/profileImage"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/profile_main_margin"
+        android:contentDescription="Avatar"
+        android:maxHeight="512dp"
+        app:layout_constraintDimensionRatio="h, 1:1"
+        app:layout_constraintEnd_toStartOf="@id/endBaseLine"
+        app:layout_constraintStart_toEndOf="@id/startBaseLine"
+        app:layout_constraintTop_toBottomOf="@id/profileTitleText"
+        tools:src="@drawable/avatar_image_nik" />
+
+    <TextView
+        android:id="@+id/profileInfoText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/profile_main_margin"
+        android:textAlignment="center"
+        android:textColor="?attr/colorOnPrimary"
+        android:textSize="18sp"
+        app:layout_constraintEnd_toStartOf="@id/endBaseLine"
+        app:layout_constraintStart_toEndOf="@id/startBaseLine"
+        app:layout_constraintTop_toBottomOf="@id/profileImage"
+        tools:text="что-то на иностранном" />
+
+    <Button
+        android:id="@+id/profileSayHelloButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/profile_main_margin"
+        android:outlineSpotShadowColor="@android:color/transparent"
+        android:backgroundTint="?attr/colorOnPrimary"
+        android:text="@string/say_hello"
+        android:textColor="?attr/colorPrimary"
+        app:layout_constraintEnd_toStartOf="@id/endBaseLine"
+        app:layout_constraintStart_toEndOf="@id/startBaseLine"
+        app:layout_constraintTop_toBottomOf="@id/profileInfoText" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

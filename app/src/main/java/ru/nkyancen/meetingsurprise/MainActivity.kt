@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import kotlin.random.Random
 
+
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,6 +38,7 @@ class MainActivity : AppCompatActivity() {
     private fun startProfile(name: String) {
         val intent = Intent(this, ProfileActivity::class.java)
         intent.putExtra(ProfileActivity.EXTRA_NAME, name)
+
         startActivity(intent)
     }
 }
