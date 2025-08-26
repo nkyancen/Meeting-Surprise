@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">MeetingSurprise</string>
+    <string name="say_hello">Поздороваться</string>
 </resources>
